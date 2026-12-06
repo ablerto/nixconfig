@@ -17,9 +17,17 @@
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+
+    xremap-flake.url = "github:xremap/nix-flake";
+    xremap-flake.inputs.nixpkgs.follows = "nixpkgs";
+
+    zen-browser = {
+      url = "github:youwen5/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, home-manager, nixpkgs, ... }@inputs:
+  outputs = { self, home-manager, nixpkgs, xremap-flake, ... }@inputs:
     let
       inherit (self) outputs;
       systems = [
@@ -27,7 +35,7 @@
         "i686-linux"
         "x86_64-linux"
         "aarch64-darwin"
-        "x86_64-darwin"
+        # "x86_64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
     in {
@@ -37,7 +45,10 @@
       nixosConfigurations = {
         ahr-pegasus = nixpkgs.lib.nixosSystem {
           specialArgs = { inherit inputs outputs; };
-          modules = [ ./hosts/ahr-pegasus ];
+          modules = [ 
+            ./hosts/ahr-pegasus 
+            xremap-flake.homeManagerModules.default
+          ];
         };
       };
       homeConfigurations = {

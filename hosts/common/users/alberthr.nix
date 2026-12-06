@@ -22,5 +22,6 @@
     ];
     packages = [inputs.home-manager.packages.${pkgs.system}.default];
   };
-  home-manager.users.alberthr = import alberthr/${config.networking.hostName}.nix;
+  home-manager.users.alberthr = import ../../../home/alberthr/${config.networking.hostName}.nix;
+  # home-manager.users.alberthr = import ./alberthr/${config.networking.hostName}.nix;
 }
